@@ -57,12 +57,12 @@ jobs:
         with:
           go-version-file: go.mod
 
-      # Makefile pins the tool versions; bin/ holds <tool>-<version> binaries.
-      - name: Cache tools
-        uses: actions/cache@v6
+      # Cache key = tool versions (make tools-key); push to main saves it for pull requests.
+      - name: Tools
+        uses: ./.github/actions/tools
         with:
-          path: bin
-          key: ${{ runner.os }}-tools-${{ hashFiles('Makefile') }}
+          tools: golangci-lint go-crap gojq
+          go-version-file: go.mod
 
       - name: Cache golangci-lint
         uses: actions/cache@v6
